@@ -1,4 +1,12 @@
 <?php
-error_reporting( E_ALL );
-ini_set( 'display_errors', 1 );
+if  (! file_exists( 'config.php' ) ) {
+    die( 'Archivo de configuración no encontrado. Asegúrate de que config.php existe en el directorio raíz.' );
+}
+require( 'config.php' );
+$app_db = mysqli_connect( DB_HOST, DB_USER, DB_PASS, DB_NAME, DB_PORT );
+if ( ! $app_db ) {
+    die( 'Error al conectar a la base de datos: ' . mysqli_connect_error() );
+}
+
 require( 'inc/post.php' );
+require( 'inc/helpers.php' );
