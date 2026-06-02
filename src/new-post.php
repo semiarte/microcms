@@ -1,6 +1,6 @@
 <?php require( 'init.php' ); ?>
-<?php require( 'templates/header.php' ); ?>
 <?php 
+    
     $error = false;
     if ( isset( $_POST['submit-new-post'] ) ) {
         $title = $_POST['title'];
@@ -11,18 +11,13 @@
             $error = true;
         }
         else {
-            $new_post = [
-            'id' => time(),
-            'title' => $title,
-            'excerpt' => $excerpt,
-            'content' => $content,
-            'published_on' => date( 'Y-m-d H:i:s' ),
-        ];
-            var_dump( $new_post );
-            echo '<p class="success">Post creado correctamente</p>';
+            insert_post( $title, $excerpt, $content );
+            // redireccionar a la página de inicio
+            redirect_to( 'index.php?succes=true' );
         }
     }
 ?>
+<?php require( 'templates/header.php' ); ?>
 <div id="content" >
     <?php if( $error ): ?>
         <div class="error">Todos los campos son requeridos</div>

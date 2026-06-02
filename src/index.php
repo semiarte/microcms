@@ -1,18 +1,27 @@
 <?php require( 'init.php' ); ?>
-<?php require( 'templates/header.php' ); ?>
 <?php 
-$all_posts = get_all_posts();
 
-$post_found = false;
-if ( isset( $_GET['view'] ) ) {
-    $post_found = get_post( $_GET['view'] );
-    if ( $post_found ) {
-        $all_posts = [ $post_found ];
-    }
+	if ( isset( $_GET['delete-post'] ) ) {
+		$id = $_GET['delete-post'];
+		delete_post( $id );
+		redirect_to( 'index.php' ); 
+		exit();
+	}
+
+	$all_posts = get_all_posts();
+
+	$post_found = false;
+	if ( isset( $_GET['view'] ) ) {
+		$post_found = get_post( $_GET['view'] );
+		if ( $post_found ) {
+			$all_posts = [ $post_found ];
+		}
 }
 ?>
-
-
+	<?php require( 'templates/header.php' ); ?>
+	<?php if ( isset( $_GET['succes'] ) && $_GET['succes'] === 'true' ): ?>
+		<div class="success">Post publicado correctamente</div>
+	<?php endif; ?>
 	<div class="posts">
 		<?php foreach ( $all_posts as $post ): ?>
 			<article class="post">
@@ -32,6 +41,9 @@ if ( isset( $_GET['view'] ) ) {
 					<span class="post-date">
 						Publicada en:
 						<?php echo date( 'd M Y', strtotime( $post['published_on'] ) );	?>
+						<div class="delete-post">
+							<a href="?delete-post=<?php echo $post['id']; ?>">Eliminar post</a>
+						</div>
 					</span>
 				</footer>
 			</article>
