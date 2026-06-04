@@ -2,6 +2,9 @@
 if  (! file_exists( 'config.php' ) ) {
     die( 'Archivo de configuración no encontrado. Asegúrate de que config.php existe en el directorio raíz.' );
 }
+
+session_start();
+
 require( 'config.php' );
 $app_db = mysqli_connect( DB_HOST, DB_USER, DB_PASS, DB_NAME, DB_PORT );
 if ( ! $app_db ) {
@@ -10,3 +13,7 @@ if ( ! $app_db ) {
 
 require( 'inc/post.php' );
 require( 'inc/helpers.php' );
+
+if ( isset( $_GET['logout'] ) ) {
+	logout();
+}

@@ -10,3 +10,6 @@
     define( 'DB_PASS', 'app_pass' );
     define( 'DB_NAME', 'app_db' );
     define( 'DB_PORT', 3306 );
+
+    define( 'ADMIN_USER', 'josemi' );
+    define( 'ADMIN_PASS', 'pass' );
