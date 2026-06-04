@@ -16,13 +16,13 @@
 				<h2 class="mb-6 text-4xl tracking-tight font-extrabold text-gray-900">Micro CMS</h2>
 			</div>
 			<ul class="flex space-x-4 justify-center bg-gray-100 py-4 border border-gray-200 gap-4">
-				<li><a href="index.php">Inicio</a></li>
-				<li><a href="new-post.php">Nueva Entrada</a></li>
+				<li><a href="<?php echo SITE_URL; ?>/index.php">Blog</a></li>
 				<?php if ( is_logged_in() ): ?>
-				<li><a href="?logout=true">Logout</a></li>
-				<?php else: ?>
-					<li><a href="login.php">Login</a></li>
-				<?php endif; ?>
+				<li><a href="<?php echo SITE_URL; ?>/?logout=true">Logout</a></li>
+				<li><a href="<?php echo SITE_URL; ?>/admin/index.php">Administración</a></li>
+			<?php else: ?>
+				<li><a href="<?php echo SITE_URL; ?>/login.php">Login</a></li>
+			<?php endif; ?>
 			</ul>
 		</nav>
 
