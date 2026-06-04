@@ -11,6 +11,7 @@ if ( ! $app_db ) {
     die( 'Error al conectar a la base de datos: ' . mysqli_connect_error() );
 }
 
+require( __DIR__ . '/inc/class-db.php' );
 require( __DIR__ . '/inc/post.php' );
 require( __DIR__ . '/inc/helpers.php' );
 
