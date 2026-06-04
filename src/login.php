@@ -1,4 +1,4 @@
-<?php require( 'init.php' ) ?>
+<?php require( __DIR__ . '/init.php' ) ?>
 <?php
 $error = false;
 
@@ -18,7 +18,7 @@ if ( is_logged_in() ) {
 
 ?>
 
-<?php require( 'templates/header.php' ); ?>
+<?php require( __DIR__ . '/templates/header.php' ); ?>
 
 <div class="py-6 px-8">
 <?php if ( $error ): ?>
@@ -43,4 +43,4 @@ if ( is_logged_in() ) {
 </form>
 </div>
 
-<?php require( 'templates/footer.php' ); ?>
+<?php require( __DIR__ . '/templates/footer.php' ); ?>
